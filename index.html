@@ -244,6 +244,7 @@
     .feed-side {
       flex: 0 0 auto;
       min-width: 86px;
+      max-width: 92px;
     }
 
     .feed-title {
@@ -253,6 +254,7 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       line-height: 1.3;
+      overflow-wrap: break-word;
     }
 
     .feed-total {
@@ -713,6 +715,37 @@
         line-height: 1.62;
       }
 
+      .feed {
+        gap: 10px;
+      }
+
+      .feed-side {
+        min-width: 72px;
+        max-width: 76px;
+      }
+
+      .feed-title {
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+      }
+
+      .feed-total {
+        font-size: 0.64rem;
+      }
+
+      .feed-actions {
+        gap: 5px;
+      }
+
+      .feed-btn {
+        padding: 0 1px;
+      }
+
+      .feed-name {
+        font-size: 0.6rem;
+        letter-spacing: 0;
+      }
+
       .links {
         grid-template-columns: 1fr;
       }
@@ -784,7 +817,7 @@
         <section class="feed" aria-labelledby="feed-title">
           <div class="feed-side">
             <h2 class="feed-title" id="feed-title">投喂大路卡</h2>
-            <p class="feed-total" aria-live="polite"><strong data-feed-total>0</strong> 次投喂</p>
+            <p class="feed-total" aria-live="polite"><strong data-feed-total>0</strong> <span data-feed-total-label>次投喂</span></p>
           </div>
           <div class="feed-actions" role="group" aria-label="选择要投喂的东西">
             <button class="feed-btn" type="button" data-feed="snack" data-feed-name="零食" aria-label="投喂零食，已投喂 0 次" title="投喂零食">
@@ -877,6 +910,7 @@
       >
     </figure>
   </div>
-  <script src="/feed.js?v=7" defer></script>
+  <script src="/i18n.js?v=1" defer></script>
+  <script src="/feed.js?v=8" defer></script>
 </body>
 </html>

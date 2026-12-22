@@ -10,6 +10,9 @@
 /api/*
   Cache-Control: no-store
 
+/i18n.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /feed.js
   Cache-Control: public, max-age=0, must-revalidate
 

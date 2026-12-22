@@ -6,6 +6,7 @@
 
   var endpoint = "/api/feed";
   var types = ["snack", "truck", "person", "van"];
+  var I18N = window.LUARIOU_I18N || {};
   var totalEl = root.querySelector("[data-feed-total]");
   var buttons = Array.prototype.slice.call(root.querySelectorAll(".feed-btn"));
   var avatarTile = document.querySelector(".avatar-tile");
@@ -46,12 +47,18 @@
   var pending = { total: 0, counts: emptyCounts() };
   var hasServer = false;
 
+  var numberFormatter = null;
+  try {
+    numberFormatter = new Intl.NumberFormat((I18N && I18N.numberLocale) || "en-US");
+  } catch (err) {}
+
   function format(n) {
-    try {
-      return new Intl.NumberFormat("en-US").format(n);
-    } catch (err) {
-      return String(n);
+    if (numberFormatter) {
+      try {
+        return numberFormatter.format(n);
+      } catch (err) {}
     }
+    return String(n);
   }
 
   function shownTotal() {
@@ -70,8 +77,20 @@
       var type = btn.getAttribute("data-feed");
       var name = btn.getAttribute("data-feed-name") || type;
       var count = shownCount(type);
-      btn.setAttribute("aria-label", "投喂" + name + "，已投喂 " + count + " 次");
-      btn.title = "投喂" + name + "（已投喂 " + count + " 次）";
+      var aria;
+      var title;
+      if (typeof I18N.feedAriaLabel === "function") {
+        aria = I18N.feedAriaLabel(type, name, count);
+      } else {
+        aria = "投喂" + name + "，已投喂 " + count + " 次";
+      }
+      if (typeof I18N.feedTitleAttr === "function") {
+        title = I18N.feedTitleAttr(type, name, count);
+      } else {
+        title = "投喂" + name + "（已投喂 " + count + " 次）";
+      }
+      btn.setAttribute("aria-label", aria);
+      btn.title = title;
     });
 
     if (bump && !reduceMotion) {
@@ -186,7 +205,7 @@
     // Tiny pixel "chew" caption
     var word = document.createElement("span");
     word.className = "eat-word";
-    word.textContent = "嚼!";
+    word.textContent = (I18N && I18N.eatWord) || "嚼!";
     word.setAttribute("aria-hidden", "true");
     avatarTile.appendChild(word);
     reactionNodes.push(word);
