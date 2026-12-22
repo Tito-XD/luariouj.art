@@ -1,0 +1,57 @@
+# luariouj.art
+
+[luarioujar（巨龙大路卡）](https://luariouj.art/) 的个人链接页，部署在 **Cloudflare Pages**。
+
+单页 Linktree 风格站点 + 一个 Cloudflare Pages Function + D1 计数，包含一个「投喂大路卡」的像素小互动。
+
+## 功能
+
+- 奶油纸色 × 像素颗粒风格，桌面端左侧信息栏 / 右侧 Hero 图，移动端 Hero 置顶 + 头像跨边界。
+- 六个社交链接（X / DeviantArt / Pixiv / Bluesky / Weibo / 小红书）。
+- **投喂大路卡**：四个像素按钮（零食 / 卡车 / 小人 / 面包车）。点击后对应图标沿弧线飞向头像并被「嚼掉」，带头像咀嚼回弹、碎屑和「嚼!」字样；点击次数通过 `/api/feed` 写入 D1，全局累计。
+
+## 目录
+
+```
+index.html                 页面结构、样式与内联 SVG
+feed.js                    投喂交互、飞行动画与 API 请求（会自注入动画样式）
+_headers                   Cloudflare Pages 响应头 / CSP
+avatar.png                 像素头像与 favicon
+assets/                    Hero 图（WebP）、OG 封面、自托管字体
+functions/api/feed.js      Pages Function：GET / POST /api/feed
+schema.sql                 D1 表结构
+```
+
+## 部署
+
+需要 Cloudflare 账号与 Wrangler 登录（`npx wrangler login`）。
+
+1. 创建 D1 数据库并初始化表：
+
+   ```bash
+   npx wrangler d1 create luariouj-feed
+   npx wrangler d1 execute luariouj-feed --remote --file=./schema.sql
+   ```
+
+2. 在 Cloudflare Pages 项目 `luariouj` 的 Settings → Bindings 里绑定 D1，变量名 `DB`，指向 `luariouj-feed`。
+
+3. 部署（在仓库根目录执行，`functions/` 会被自动打包）：
+
+   ```bash
+   npx wrangler pages deploy . --project-name luariouj --branch main
+   ```
+
+自定义域名 `luariouj.art` 在 Pages 项目里绑定，DNS 添加 CNAME 指向 `luariouj.pages.dev`。
+
+## API
+
+- `GET /api/feed` → `{ "total": 0, "counts": { "snack": 0, "truck": 0, "person": 0, "van": 0 } }`
+- `POST /api/feed`，`Content-Type: application/json`，body `{ "type": "snack" | "truck" | "person" | "van" }` → 原子累加后返回最新计数。
+
+## 本地预览
+
+```bash
+python -m http.server 8788
+```
+
+纯静态预览没有 `/api/feed`，页面会保留投喂按钮可用、计数显示为 0 / 本地临时值；线上计数由 Pages Function + D1 提供。
