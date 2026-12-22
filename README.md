@@ -26,7 +26,9 @@ schema.sql                 D1 表结构
 
 ## 部署
 
-需要 Cloudflare 账号与 Wrangler 登录（`npx wrangler login`）。
+仓库已通过 **Cloudflare Pages Git 集成** 关联，向 `main` 分支推送后会自动构建并部署到 `https://luariouj.art/`（构建命令留空，输出目录 `/`，Functions 与 `_headers` 自动生效）。
+
+首次创建环境需要：
 
 1. 创建 D1 数据库并初始化表：
 
@@ -37,11 +39,13 @@ schema.sql                 D1 表结构
 
 2. 在 Cloudflare Pages 项目 `luariouj` 的 Settings → Bindings 里绑定 D1，变量名 `DB`，指向 `luariouj-feed`。
 
-3. 部署（在仓库根目录执行，`functions/` 会被自动打包）：
+3. Cloudflare Pages 项目 Settings → Git 里连接 `Tito-XD/luariouj.art`，生产分支 `main`，框架预设选「无」，构建命令留空，构建输出目录 `/`。
 
-   ```bash
-   npx wrangler pages deploy . --project-name luariouj --branch main
-   ```
+需要绕过 Git 时也可以本地手动部署（在仓库根目录执行，`functions/` 会被自动打包）：
+
+```bash
+npx wrangler pages deploy . --project-name luariouj --branch main
+```
 
 自定义域名 `luariouj.art` 在 Pages 项目里绑定，DNS 添加 CNAME 指向 `luariouj.pages.dev`。
 
