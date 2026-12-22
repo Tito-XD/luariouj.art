@@ -235,10 +235,13 @@
 
     /* Feed-the-dragon widget */
     .feed {
+      margin-top: 24px;
+    }
+
+    .feed-main {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 24px;
     }
 
     .feed-side {
@@ -336,6 +339,94 @@
       letter-spacing: 0.02em;
       line-height: 1;
       white-space: nowrap;
+    }
+
+    /* Today's small per-item tracker */
+    .feed-stats {
+      margin-top: 14px;
+      padding: 10px 12px 11px;
+      background: var(--paper-light);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      box-shadow: 2.5px 2.5px 0 var(--gold);
+    }
+
+    .feed-stats-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feed-stats-title {
+      margin: 0;
+      color: var(--brown);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .feed-stats-date {
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed-stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed-stats-table th,
+    .feed-stats-table td {
+      padding: 5px 4px;
+      border-top: 1.5px solid rgba(28, 28, 28, 0.14);
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .feed-stats-table thead th {
+      padding-top: 0;
+      border-top: 0;
+      overflow: hidden;
+      color: var(--brown);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .feed-stats-table th:first-child {
+      width: 44px;
+      padding-left: 0;
+      text-align: left;
+    }
+
+    .feed-stats-table tbody th {
+      color: var(--brown);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .feed-stats-table tbody td {
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .feed-stats-table tbody tr:first-child td {
+      color: var(--orange);
     }
 
     /* Icon flies from the feed button to the avatar and gets chomped */
@@ -716,7 +807,33 @@
       }
 
       .feed {
+        margin-top: 20px;
+      }
+
+      .feed-main {
         gap: 10px;
+      }
+
+      .feed-stats {
+        padding: 9px 9px 10px;
+      }
+
+      .feed-stats-title {
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+      }
+
+      .feed-stats-table th:first-child {
+        width: 38px;
+      }
+
+      .feed-stats-table thead th,
+      .feed-stats-table tbody th {
+        font-size: 0.56rem;
+      }
+
+      .feed-stats-table tbody td {
+        font-size: 0.72rem;
       }
 
       .feed-side {
@@ -815,7 +932,8 @@
         </header>
 
         <section class="feed" aria-labelledby="feed-title">
-          <div class="feed-side">
+          <div class="feed-main">
+            <div class="feed-side">
             <h2 class="feed-title" id="feed-title">投喂大路卡</h2>
             <p class="feed-total" aria-live="polite"><strong data-feed-total>0</strong> <span data-feed-total-label>次投喂</span></p>
           </div>
@@ -844,6 +962,41 @@
               </span>
               <span class="feed-name">面包车</span>
             </button>
+          </div>
+          </div>
+
+          <div class="feed-stats">
+            <div class="feed-stats-head">
+              <h2 class="feed-stats-title" id="feed-stats-title">今日投喂统计</h2>
+              <span class="feed-stats-date" data-feed-stats-date aria-hidden="true"></span>
+            </div>
+            <table class="feed-stats-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-feed-stats-item>物件</th>
+                  <th scope="col" data-feed-stat-head="snack">零食</th>
+                  <th scope="col" data-feed-stat-head="truck">卡车</th>
+                  <th scope="col" data-feed-stat-head="person">小人</th>
+                  <th scope="col" data-feed-stat-head="van">面包车</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-feed-stats-today>今日</th>
+                  <td data-feed-today="snack">0</td>
+                  <td data-feed-today="truck">0</td>
+                  <td data-feed-today="person">0</td>
+                  <td data-feed-today="van">0</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-feed-stats-total>累计</th>
+                  <td data-feed-cumulative="snack">0</td>
+                  <td data-feed-cumulative="truck">0</td>
+                  <td data-feed-cumulative="person">0</td>
+                  <td data-feed-cumulative="van">0</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -891,6 +1044,13 @@
               </span>
               <span class="link-name">Xiaohongshu</span>
             </a>
+
+            <a class="link-card" href="https://space.bilibili.com/8256575" target="_blank" rel="me noopener noreferrer" aria-label="Bilibili (opens in a new tab)">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+              </span>
+              <span class="link-name">Bilibili</span>
+            </a>
           </div>
         </nav>
       </div>
@@ -910,7 +1070,7 @@
       >
     </figure>
   </div>
-  <script src="/i18n.js?v=1" defer></script>
-  <script src="/feed.js?v=8" defer></script>
+  <script src="/i18n.js?v=2" defer></script>
+  <script src="/feed.js?v=9" defer></script>
 </body>
 </html>

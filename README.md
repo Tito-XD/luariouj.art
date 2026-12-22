@@ -7,9 +7,10 @@
 ## 功能
 
 - 奶油纸色 × 像素颗粒风格，桌面端左侧信息栏 / 右侧 Hero 图，移动端 Hero 置顶 + 头像跨边界。
-- 六个社交链接（X / DeviantArt / Pixiv / Bluesky / Weibo / 小红书）。
+- 七个社交链接（X / DeviantArt / Pixiv / Bluesky / Weibo / 小红书 / Bilibili）。
 - 中 / 英 / 日三语自动切换：不提供切换按钮，根据浏览器语言自动展示（`zh*` → 中文，`ja*` → 日本語，其余 → English），同步更新页面文案、无障碍标签、`html lang` 和投喂动画文字。
 - **投喂大路卡**：四个像素按钮（零食 / 卡车 / 小人 / 面包车）。点击后对应图标沿弧线飞向头像并被「嚼掉」，带头像咀嚼回弹、碎屑和「嚼!」字样；点击次数通过 `/api/feed` 写入 D1，全局累计。
+- **今日投喂统计**：投喂区下方的小统计表按物件显示今日数量与累计数量，当天数据按 UTC+8 跨日清零（`feed_daily` 表按天保留记录），点击后实时更新。
 
 ## 目录
 
@@ -51,8 +52,8 @@ npx wrangler pages deploy . --project-name luariouj --branch main
 
 ## API
 
-- `GET /api/feed` → `{ "total": 0, "counts": { "snack": 0, "truck": 0, "person": 0, "van": 0 } }`
-- `POST /api/feed`，`Content-Type: application/json`，body `{ "type": "snack" | "truck" | "person" | "van" }` → 原子累加后返回最新计数。
+- `GET /api/feed` → `{ "total": 533, "counts": { "snack": 153, "truck": 155, "person": 144, "van": 81 }, "today": { "date": "2026-12-22", "total": 12, "counts": { "snack": 4, "truck": 3, "person": 2, "van": 3 } } }`
+- `POST /api/feed`，`Content-Type: application/json`，body `{ "type": "snack" | "truck" | "person" | "van" }` → 同一事务内累加累计数与当日数，返回最新计数（含 `today`）。
 
 ## 本地预览
 

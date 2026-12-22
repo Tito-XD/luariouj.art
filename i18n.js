@@ -18,11 +18,15 @@
       feedTitle: "投喂大路卡",
       feedTotalUnit: "次投喂",
       feedGroupLabel: "选择要投喂的东西",
+      statsTitle: "今日投喂统计",
+      statsItem: "物件",
+      statsToday: "今日",
+      statsTotal: "累计",
       items: { snack: "零食", truck: "卡车", person: "小人", van: "面包车" },
       eatWord: "嚼!",
       socialLabel: "社交链接",
       socialNavLabel: "社交链接",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "微博", "小红书"],
+      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "微博", "小红书", "Bilibili"],
       linkAria: function (name) {
         return name + "（在新标签页打开）";
       },
@@ -49,11 +53,15 @@
       feedTitle: "FEED LUARIOUJAR",
       feedTotalUnit: "feeds",
       feedGroupLabel: "Choose something to feed",
+      statsTitle: "Today's feed stats",
+      statsItem: "Item",
+      statsToday: "Today",
+      statsTotal: "Total",
       items: { snack: "Snack", truck: "Truck", person: "Person", van: "Van" },
       eatWord: "NOM!",
       socialLabel: "Social links",
       socialNavLabel: "Social links",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "Xiaohongshu"],
+      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "Xiaohongshu", "Bilibili"],
       linkAria: function (name) {
         return name + " (opens in a new tab)";
       },
@@ -80,11 +88,15 @@
       feedTitle: "大路卡にエサ",
       feedTotalUnit: "回",
       feedGroupLabel: "あげるものを選ぶ",
+      statsTitle: "今日のエサ集計",
+      statsItem: "項目",
+      statsToday: "今日",
+      statsTotal: "合計",
       items: { snack: "おやつ", truck: "トラック", person: "人間", van: "バン" },
       eatWord: "モグ!",
       socialLabel: "ソーシャルリンク",
       socialNavLabel: "ソーシャルリンク",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "小紅書"],
+      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "小紅書", "Bilibili"],
       linkAria: function (name) {
         return name + "（新しいタブで開く）";
       },
@@ -148,6 +160,18 @@
     var feedActions = document.querySelector(".feed-actions");
     if (feedActions) feedActions.setAttribute("aria-label", copy.feedGroupLabel);
 
+    var statsTitle = document.getElementById("feed-stats-title");
+    if (statsTitle) statsTitle.textContent = copy.statsTitle;
+
+    var statsItem = document.querySelector("[data-feed-stats-item]");
+    if (statsItem) statsItem.textContent = copy.statsItem;
+
+    var statsToday = document.querySelector("[data-feed-stats-today]");
+    if (statsToday) statsToday.textContent = copy.statsToday;
+
+    var statsTotal = document.querySelector("[data-feed-stats-total]");
+    if (statsTotal) statsTotal.textContent = copy.statsTotal;
+
     var buttons = document.querySelectorAll(".feed-btn[data-feed]");
     for (var j = 0; j < buttons.length; j++) {
       var btn = buttons[j];
@@ -157,6 +181,12 @@
       btn.setAttribute("data-feed-name", name);
       var nameEl = btn.querySelector(".feed-name");
       if (nameEl) nameEl.textContent = name;
+    }
+
+    var statHeads = document.querySelectorAll("[data-feed-stat-head]");
+    for (var s = 0; s < statHeads.length; s++) {
+      var headType = statHeads[s].getAttribute("data-feed-stat-head");
+      if (copy.items[headType]) statHeads[s].textContent = copy.items[headType];
     }
 
     var linksWrap = document.querySelector(".links-wrap");

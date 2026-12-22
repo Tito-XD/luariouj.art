@@ -8,6 +8,9 @@
   var types = ["snack", "truck", "person", "van"];
   var I18N = window.LUARIOU_I18N || {};
   var totalEl = root.querySelector("[data-feed-total]");
+  var statsDateEl = root.querySelector("[data-feed-stats-date]");
+  var todayCells = Array.prototype.slice.call(root.querySelectorAll("[data-feed-today]"));
+  var cumulativeCells = Array.prototype.slice.call(root.querySelectorAll("[data-feed-cumulative]"));
   var buttons = Array.prototype.slice.call(root.querySelectorAll(".feed-btn"));
   var avatarTile = document.querySelector(".avatar-tile");
   var avatarImg = document.querySelector(".avatar");
@@ -43,8 +46,8 @@
   }
 
   // `server` holds confirmed numbers from the API; `pending` counts clicks still in flight.
-  var server = { total: 0, counts: emptyCounts() };
-  var pending = { total: 0, counts: emptyCounts() };
+  var server = { total: 0, counts: emptyCounts(), today: { date: "", counts: emptyCounts() } };
+  var pending = { total: 0, counts: emptyCounts(), today: emptyCounts() };
   var hasServer = false;
 
   var numberFormatter = null;
@@ -69,9 +72,29 @@
     return server.counts[type] + pending.counts[type];
   }
 
+  function shownToday(type) {
+    return server.today.counts[type] + pending.today[type];
+  }
+
   function render(bump) {
     if (!totalEl) return;
     totalEl.textContent = hasServer || pending.total > 0 ? format(shownTotal()) : "0";
+
+    if (statsDateEl) {
+      statsDateEl.textContent = server.today.date ? server.today.date.slice(5).replace("-", ".") : "";
+    }
+    todayCells.forEach(function (cell) {
+      var type = cell.getAttribute("data-feed-today");
+      if (Object.prototype.hasOwnProperty.call(server.counts, type)) {
+        cell.textContent = format(shownToday(type));
+      }
+    });
+    cumulativeCells.forEach(function (cell) {
+      var type = cell.getAttribute("data-feed-cumulative");
+      if (Object.prototype.hasOwnProperty.call(server.counts, type)) {
+        cell.textContent = format(shownCount(type));
+      }
+    });
 
     buttons.forEach(function (btn) {
       var type = btn.getAttribute("data-feed");
@@ -107,6 +130,19 @@
       var value = Math.max(0, Math.floor(Number(data.counts[type]) || 0));
       server.counts[type] = Math.max(server.counts[type], value);
     });
+    if (data.today && data.today.counts) {
+      var incomingDate = typeof data.today.date === "string" ? data.today.date : "";
+      if (incomingDate && (!server.today.date || incomingDate > server.today.date)) {
+        server.today.date = incomingDate;
+        server.today.counts = emptyCounts();
+      }
+      if (!server.today.date || incomingDate === server.today.date) {
+        types.forEach(function (type) {
+          var value = Math.max(0, Math.floor(Number(data.today.counts[type]) || 0));
+          server.today.counts[type] = Math.max(server.today.counts[type], value);
+        });
+      }
+    }
     hasServer = true;
     return true;
   }
@@ -357,12 +393,14 @@
 
     pending.total += 1;
     pending.counts[type] += 1;
+    pending.today[type] += 1;
     render(true);
     flyToAvatar(btn);
 
     function settle(ok, data) {
       pending.total = Math.max(0, pending.total - 1);
       pending.counts[type] = Math.max(0, pending.counts[type] - 1);
+      pending.today[type] = Math.max(0, pending.today[type] - 1);
       if (ok) applyServer(data);
       render(false);
     }
