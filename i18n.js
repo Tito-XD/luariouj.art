@@ -26,7 +26,7 @@
       eatWord: "嚼!",
       socialLabel: "社交链接",
       socialNavLabel: "社交链接",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "微博", "小红书", "Bilibili"],
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "微博", xiaohongshu: "小红书", bilibili: "Bilibili" },
       linkAria: function (name) {
         return name + "（在新标签页打开）";
       },
@@ -61,7 +61,7 @@
       eatWord: "NOM!",
       socialLabel: "Social links",
       socialNavLabel: "Social links",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "Xiaohongshu", "Bilibili"],
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "Xiaohongshu", bilibili: "Bilibili" },
       linkAria: function (name) {
         return name + " (opens in a new tab)";
       },
@@ -96,7 +96,7 @@
       eatWord: "モグ!",
       socialLabel: "ソーシャルリンク",
       socialNavLabel: "ソーシャルリンク",
-      linkNames: ["X", "DeviantArt", "Pixiv", "Bluesky", "Weibo", "小紅書", "Bilibili"],
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "小紅書", bilibili: "Bilibili" },
       linkAria: function (name) {
         return name + "（新しいタブで開く）";
       },
@@ -196,12 +196,32 @@
     if (sectionLabel) sectionLabel.textContent = copy.socialLabel;
 
     var linkCards = document.querySelectorAll(".link-card");
-    for (var k = 0; k < linkCards.length && k < copy.linkNames.length; k++) {
+    for (var k = 0; k < linkCards.length; k++) {
       var card = linkCards[k];
-      var linkName = copy.linkNames[k];
+      var linkKey = card.getAttribute("data-link");
+      var linkName = (linkKey && copy.linkNames[linkKey]) || "";
+      if (!linkName) continue;
       var linkNameEl = card.querySelector(".link-name");
       if (linkNameEl) linkNameEl.textContent = linkName;
       card.setAttribute("aria-label", copy.linkAria(linkName));
+    }
+
+    // Two rows of social icons: 4 international + 3 Chinese platforms.
+    // Chinese visitors see the domestic row first; everyone else sees the
+    // international row first.
+    var links = document.querySelector(".links");
+    if (links) {
+      var intlRow = links.querySelector('[data-links-group="intl"]');
+      var cnRow = links.querySelector('[data-links-group="cn"]');
+      if (intlRow && cnRow) {
+        if (locale === "zh") {
+          links.appendChild(cnRow);
+          links.appendChild(intlRow);
+        } else {
+          links.appendChild(intlRow);
+          links.appendChild(cnRow);
+        }
+      }
     }
 
     var avatar = document.querySelector(".avatar");

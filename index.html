@@ -540,18 +540,27 @@
     }
 
     .links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .links-row {
+      display: flex;
+      justify-content: center;
       gap: 10px;
     }
 
     .link-card {
       display: flex;
+      flex: 0 0 calc((100% - 30px) / 4);
+      flex-direction: column;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      gap: 6px;
       min-width: 0;
-      min-height: 48px;
-      padding: 6px 10px 6px 7px;
+      min-height: 78px;
+      padding: 9px 4px 8px;
       color: var(--ink);
       text-decoration: none;
       background: var(--paper-light);
@@ -567,15 +576,15 @@
     }
 
     .link-icon {
-      flex: 0 0 30px;
-      width: 30px;
-      height: 30px;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
       display: grid;
       place-items: center;
       color: var(--ink);
       background: var(--cream);
       border: 1.5px solid var(--ink);
-      border-radius: 7px;
+      border-radius: 9px;
       transition:
         background-color 0.16s ease,
         border-color 0.16s ease,
@@ -584,22 +593,24 @@
 
     .link-icon svg {
       display: block;
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
     }
 
     .link-icon--wordmark svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
     }
 
     .link-name {
+      max-width: 100%;
       min-width: 0;
       overflow: hidden;
-      font-size: 0.92rem;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.15;
+      text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -773,6 +784,43 @@
       }
     }
 
+    @media (max-width: 420px) {
+      .links {
+        gap: 8px;
+      }
+
+      .links-row {
+        gap: 7px;
+      }
+
+      .link-card {
+        flex-basis: calc((100% - 21px) / 4);
+        gap: 5px;
+        min-height: 70px;
+        padding: 7px 3px;
+      }
+
+      .link-icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+      }
+
+      .link-icon svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .link-icon--wordmark svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .link-name {
+        font-size: 0.62rem;
+      }
+    }
+
     @media (min-width: 600px) and (max-width: 960px) {
       .hero {
         height: clamp(300px, 34svh, 420px);
@@ -864,7 +912,41 @@
       }
 
       .links {
-        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .links-row {
+        gap: 6px;
+      }
+
+      .link-card {
+        flex-basis: calc((100% - 18px) / 4);
+        gap: 4px;
+        min-height: 62px;
+        padding: 6px 2px;
+        border-radius: 9px;
+      }
+
+      .link-icon {
+        flex-basis: 28px;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+      }
+
+      .link-icon svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .link-icon--wordmark svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .link-name {
+        font-size: 0.54rem;
+        letter-spacing: 0;
       }
     }
 
@@ -1003,54 +1085,58 @@
         <nav class="links-wrap" aria-label="Social links">
           <p class="section-label" aria-hidden="true">Social links</p>
           <div class="links">
-            <a class="link-card" href="https://x.com/luarioujar" target="_blank" rel="me noopener noreferrer" aria-label="X (opens in a new tab)">
+            <div class="links-row" data-links-group="intl">
+            <a class="link-card" data-link="x" href="https://x.com/luarioujar" target="_blank" rel="me noopener noreferrer" aria-label="X (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg>
               </span>
               <span class="link-name">X</span>
             </a>
 
-            <a class="link-card" href="https://www.deviantart.com/luarioujar" target="_blank" rel="me noopener noreferrer" aria-label="DeviantArt (opens in a new tab)">
+            <a class="link-card" data-link="deviantart" href="https://www.deviantart.com/luarioujar" target="_blank" rel="me noopener noreferrer" aria-label="DeviantArt (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="m19.207 4.794l.23-.43V0H15.07l-.436.44l-2.058 3.925l-.646.436H4.58v5.993h4.04l.36.436l-4.175 7.98l-.24.43V24H8.93l.436-.44l2.07-3.925l.644-.436h7.35v-5.993h-4.05l-.36-.438l4.186-7.977z"/></svg>
               </span>
               <span class="link-name">DeviantArt</span>
             </a>
 
-            <a class="link-card" href="https://www.pixiv.net/en/users/18153367" target="_blank" rel="me noopener noreferrer" aria-label="Pixiv (opens in a new tab)">
+            <a class="link-card" data-link="pixiv" href="https://www.pixiv.net/en/users/18153367" target="_blank" rel="me noopener noreferrer" aria-label="Pixiv (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M4.94 0A4.953 4.953 0 0 0 0 4.94v14.12A4.953 4.953 0 0 0 4.94 24h14.12A4.953 4.953 0 0 0 24 19.06c-.014 1.355 0-14.12 0-14.12A4.953 4.953 0 0 0 19.06 0Zm1.783 5.465h.904a.37.37 0 0 1 .31.17l.752 1.17a6.172 6.172 0 0 1 10.01 4.834a6.172 6.172 0 0 1-9.394 5.265v2.016a.37.37 0 0 1-.37.367H6.724a.37.37 0 0 1-.37-.367V5.834a.37.37 0 0 1 .37-.37m5.804 2.951a3.222 3.222 0 1 0-.002 6.443a3.222 3.222 0 0 0 .002-6.443"/></svg>
               </span>
               <span class="link-name">Pixiv</span>
             </a>
 
-            <a class="link-card" href="https://bsky.app/profile/luarioujar.bsky.social" target="_blank" rel="me noopener noreferrer" aria-label="Bluesky (opens in a new tab)">
+            <a class="link-card" data-link="bluesky" href="https://bsky.app/profile/luarioujar.bsky.social" target="_blank" rel="me noopener noreferrer" aria-label="Bluesky (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037c-.856 3.061-3.978 3.842-6.755 3.37c4.854.826 6.089 3.562 3.422 6.299c-5.065 5.196-7.28-1.304-7.847-2.97c-.104-.305-.152-.448-.153-.327c0-.121-.05.022-.153.327c-.568 1.666-2.782 8.166-7.847 2.97c-2.667-2.737-1.432-5.473 3.422-6.3c-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>
               </span>
               <span class="link-name">Bluesky</span>
             </a>
+            </div>
 
-            <a class="link-card" href="https://weibo.com/5581886402" target="_blank" rel="me noopener noreferrer" aria-label="Weibo (opens in a new tab)">
+            <div class="links-row" data-links-group="cn">
+            <a class="link-card" data-link="weibo" href="https://weibo.com/5581886402" target="_blank" rel="me noopener noreferrer" aria-label="Weibo (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M4.278 8.592c2.773-2.77 6.004-4.033 7.219-2.816c.537.537.588 1.464.244 2.572c-.178.557.524.25.524.25c2.241-.938 4.197-.994 4.91.027c.38.542.343 1.306-.008 2.19c-.163.407.048.47.36.563c1.262.392 2.668 1.336 2.668 3.004c0 2.763-3.98 6.239-9.964 6.239c-4.565 0-9.23-2.213-9.23-5.852c0-1.902 1.204-4.102 3.277-6.177m12.133 5.742c-.237-2.391-3.382-4.039-7.023-3.677c-3.64.359-6.403 2.59-6.167 4.98c.237 2.394 3.382 4.039 7.023 3.68c3.641-.362 6.401-2.592 6.167-4.983m-10.249.104c.754-1.528 2.712-2.39 4.446-1.94c1.792.463 2.707 2.154 1.976 3.799c-.744 1.683-2.883 2.58-4.695 1.994c-1.752-.566-2.493-2.295-1.727-3.853m2.715.578c-.563-.237-1.291.008-1.64.553c-.354.547-.189 1.201.371 1.456c.568.257 1.325.013 1.676-.55c.346-.568.163-1.217-.408-1.459m1.387-.578c-.216-.084-.486.018-.613.232c-.123.214-.054.458.163.547c.219.092.501-.012.628-.231c.123-.22.044-.466-.178-.548m5.694-11.514A5.83 5.83 0 0 1 21.5 4.72a5.84 5.84 0 0 1 1.22 5.704a.84.84 0 0 1-1.06.54a.844.844 0 0 1-.542-1.062a4.142 4.142 0 0 0-4.808-5.327a.845.845 0 0 1-.353-1.65m.626 2.926a2.836 2.836 0 0 1 3.29 3.648a.725.725 0 1 1-1.378-.45a1.38 1.38 0 0 0-.287-1.357a1.4 1.4 0 0 0-1.322-.426a.723.723 0 1 1-.303-1.415"/></svg>
               </span>
               <span class="link-name">Weibo</span>
             </a>
 
-            <a class="link-card" href="https://www.xiaohongshu.com/user/profile/656ae532000000002002f4d4" target="_blank" rel="me noopener noreferrer" aria-label="Xiaohongshu (opens in a new tab)">
+            <a class="link-card" data-link="xiaohongshu" href="https://www.xiaohongshu.com/user/profile/656ae532000000002002f4d4" target="_blank" rel="me noopener noreferrer" aria-label="Xiaohongshu (opens in a new tab)">
               <span class="link-icon link-icon--wordmark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg>
               </span>
               <span class="link-name">Xiaohongshu</span>
             </a>
 
-            <a class="link-card" href="https://space.bilibili.com/8256575" target="_blank" rel="me noopener noreferrer" aria-label="Bilibili (opens in a new tab)">
+            <a class="link-card" data-link="bilibili" href="https://space.bilibili.com/8256575" target="_blank" rel="me noopener noreferrer" aria-label="Bilibili (opens in a new tab)">
               <span class="link-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
               </span>
               <span class="link-name">Bilibili</span>
             </a>
+            </div>
           </div>
         </nav>
       </div>
@@ -1070,7 +1156,7 @@
       >
     </figure>
   </div>
-  <script src="/i18n.js?v=2" defer></script>
+  <script src="/i18n.js?v=3" defer></script>
   <script src="/feed.js?v=9" defer></script>
 </body>
 </html>
