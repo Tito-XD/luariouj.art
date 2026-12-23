@@ -1,5 +1,6 @@
 /* Shows a small LIVE badge on the Bilibili card while luarioujar is streaming.
-   The live state comes from the same-origin /api/live Pages Function. */
+   live-status.json is refreshed by GitHub Actions because Bilibili blocks
+   Cloudflare's egress IPs; the browser only reads this same-origin file. */
 (function () {
   "use strict";
 
@@ -44,7 +45,7 @@
 
   function refresh() {
     if (document.visibilityState === "hidden") return;
-    fetch("/api/live", {
+    fetch("/live-status.json?t=" + Date.now(), {
       cache: "no-store",
       credentials: "omit",
       headers: { "Accept": "application/json" },
@@ -56,7 +57,7 @@
         if (data && typeof data.live === "boolean") render(data);
       })
       .catch(function () {
-        // Keep the badge hidden; /api/live already degrades gracefully.
+        // Keep the badge hidden; the status file already degrades gracefully.
       });
   }
 

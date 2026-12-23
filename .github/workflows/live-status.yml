@@ -1,0 +1,39 @@
+name: Update Bilibili live status
+
+on:
+  schedule:
+    # GitHub's shortest cron interval is 5 minutes; runs may start a bit late.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bilibili-live-status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Refresh live-status.json from Bilibili
+        run: python3 scripts/update_live_status.py
+
+      - name: Commit only when live state changes
+        run: |
+          if git diff --quiet -- live-status.json; then
+            echo "No status change; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live-status.json
+          git commit -m "chore: update Bilibili live status"
+          git pull --rebase origin main
+          git push
