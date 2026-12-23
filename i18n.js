@@ -32,6 +32,12 @@
       linkAria: function (name) {
         return name + "（在新标签页打开）";
       },
+      liveAria: function (name, title) {
+        return name + "（直播中" + (title ? "：" + title : "") + "，在新标签页打开）";
+      },
+      liveTooltip: function (title) {
+        return title ? "正在直播：" + title : "正在直播";
+      },
       avatarAlt: "luarioujar 的像素风头像",
       heroAlt: "luarioujar 的橘白色巨龙兽装在圣诞树前举起双爪",
       feedAriaLabel: function (type, name, count) {
@@ -69,6 +75,12 @@
       linkAria: function (name) {
         return name + " (opens in a new tab)";
       },
+      liveAria: function (name, title) {
+        return name + " (LIVE" + (title ? ": " + title : "") + ", opens in a new tab)";
+      },
+      liveTooltip: function (title) {
+        return title ? "LIVE now: " + title : "LIVE now";
+      },
       avatarAlt: "Pixel-art avatar of luarioujar",
       heroAlt: "luarioujar's orange and white dragon fursuit posing with raised paws in front of a festive tree",
       feedAriaLabel: function (type, name, count) {
@@ -105,6 +117,12 @@
       linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "小紅書", bilibili: "Bilibili", artwork: "作品集" },
       linkAria: function (name) {
         return name + "（新しいタブで開く）";
+      },
+      liveAria: function (name, title) {
+        return name + "（ライブ配信中" + (title ? "：" + title : "") + "、新しいタブで開く）";
+      },
+      liveTooltip: function (title) {
+        return title ? "ライブ配信中：" + title : "ライブ配信中";
       },
       avatarAlt: "luarioujar のピクセルアート風アバター",
       heroAlt: "クリスマスツリーの前で両手を上げる、オレンジと白のドラゴン着ぐるみ",
@@ -243,6 +261,9 @@
       comboText: copy.comboText,
       milestoneText: copy.milestoneText,
       items: copy.items,
+      linkAria: copy.linkAria,
+      liveAria: copy.liveAria,
+      liveTooltip: copy.liveTooltip,
       feedAriaLabel: copy.feedAriaLabel,
       feedTitleAttr: copy.feedTitleAttr
     };

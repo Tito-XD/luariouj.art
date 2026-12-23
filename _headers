@@ -16,6 +16,9 @@
 /feed.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/live.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /avatar.png
   Cache-Control: public, max-age=86400
 

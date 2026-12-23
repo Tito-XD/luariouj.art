@@ -13,6 +13,7 @@
 - **投喂大路卡**：四个像素按钮（零食 / 卡车 / 小人 / 面包车）。点击后对应图标沿弧线飞向头像并被「嚼掉」，带头像咀嚼回弹、碎屑和「嚼!」字样；点击次数通过 `/api/feed` 写入 D1，全局累计。
 - **投喂彩蛋**：1.6 秒内连续投喂触发连击（3 / 5 / 10 / 20），累计每跨过 50 次触发里程碑庆祝，普通投喂约 9% 概率出现金色特殊版。
 - **今日投喂统计**：投喂区下方的小统计表按物件显示今日数量与累计数量，当天数据按 UTC+8 跨日清零（`feed_daily` 表按天保留记录），点击后实时更新。
+- **Bilibili 直播状态**：Pages Function 每 60 秒向 B 站查询 UID `8256575` 的直播状态并做边缘缓存；开播时首页 Bilibili 卡片右上角出现带呼吸圆点的 `LIVE` 小标，未开播时完全隐藏。接口失败时短暂复用上次结果并自动降级，不影响首页加载。
 - **`/artwork/` 作品画廊**：奶油纸本风格，按「自己画的 / 别人画的 / 兽装照片」分类展示 77 张去重后留存作品（17 / 39 / 21）；「别人画的」支持完全一致 31 / 略有不同 8 筛选；点击任意作品进入单张查看器，可键盘、按钮或手机左右滑动翻页，并带底部缩略图条。中 / 英 / 日自动切换，无手动切换按钮。
 
 ## 目录
@@ -21,10 +22,12 @@
 index.html                 页面结构、样式与内联 SVG
 i18n.js                    浏览器语言检测与中 / 英 / 日文案
 feed.js                    投喂交互、飞行动画与 API 请求（会自注入动画样式）
+live.js                    读取 /api/live，切换 Bilibili 卡片上的 LIVE 小标
 _headers                   Cloudflare Pages 响应头 / CSP
 avatar.png                 像素头像与 favicon
 assets/                    Hero 图（WebP）、OG 封面、自托管字体
 functions/api/feed.js      Pages Function：GET / POST /api/feed
+functions/api/live.js      Pages Function：GET /api/live（B 站直播状态 + 边缘缓存）
 schema.sql                 D1 表结构
 artwork/                   /artwork/ 作品画廊（index.html、gallery.css、gallery.js、gallery-data.js）
 artwork/assets/full/       77 张带元数据与盲水印的保护版原图
@@ -60,6 +63,7 @@ npx wrangler pages deploy . --project-name luariouj --branch main
 
 - `GET /api/feed` → `{ "total": 533, "counts": { "snack": 153, "truck": 155, "person": 144, "van": 81 }, "today": { "date": "2026-12-22", "total": 12, "counts": { "snack": 4, "truck": 3, "person": 2, "van": 3 } } }`
 - `POST /api/feed`，`Content-Type: application/json`，body `{ "type": "snack" | "truck" | "person" | "van" }` → 同一事务内累加累计数与当日数，返回最新计数（含 `today`）。
+- `GET /api/live` → `{ "live": true, "title": "直播间标题", "roomId": 6317677, "url": "https://live.bilibili.com/6317677", "checkedAt": "2026-12-23T14:30:00.000Z" }`。服务端查询 B 站公开直播接口并缓存 60 秒，连续失败时最多复用 5 分钟内的上次结果。
 
 ## 本地预览
 
