@@ -2,8 +2,15 @@ name: Update Bilibili live status
 
 on:
   schedule:
-    # GitHub's shortest cron interval is 5 minutes; runs may start a bit late.
-    - cron: "*/5 * * * *"
+    # Times below are UTC (Beijing is UTC+8). GitHub's shortest cron interval
+    # is 5 minutes; scheduled runs may start a few minutes late.
+    # Weekdays: Beijing 18:00-24:00 (UTC 10-15) and next day 00:00-02:00 (UTC 16-17).
+    - cron: "*/5 10-15 * * 1-5"
+    - cron: "*/5 16-17 * * 1-5"
+    # Weekends: Beijing 08:00-24:00 (UTC 0-15) and next day 00:00-02:00 (UTC 16-17),
+    # checked every 10 minutes since daytime weekend streams are possible.
+    - cron: "*/10 0-15 * * 0,6"
+    - cron: "*/10 16-17 * * 0,6"
   workflow_dispatch:
 
 permissions:
