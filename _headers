@@ -21,3 +21,12 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/artwork/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/artwork/gallery-data.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/artwork/gallery.js
+  Cache-Control: public, max-age=0, must-revalidate

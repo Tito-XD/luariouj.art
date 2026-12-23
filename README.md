@@ -2,7 +2,7 @@
 
 [luarioujar（巨龙大路卡）](https://luariouj.art/) 的个人链接页，部署在 **Cloudflare Pages**。
 
-单页 Linktree 风格站点 + 一个 Cloudflare Pages Function + D1 计数，包含一个「投喂大路卡」的像素小互动。
+单页 Linktree 风格站点 + 一个 Cloudflare Pages Function + D1 计数，包含一个「投喂大路卡」的像素小互动；另有 `/artwork/` 作品画廊。
 
 ## 功能
 
@@ -11,6 +11,7 @@
 - 中 / 英 / 日三语自动切换：不提供切换按钮，根据浏览器语言自动展示（`zh*` → 中文，`ja*` → 日本語，其余 → English），同步更新页面文案、无障碍标签、`html lang` 和投喂动画文字。
 - **投喂大路卡**：四个像素按钮（零食 / 卡车 / 小人 / 面包车）。点击后对应图标沿弧线飞向头像并被「嚼掉」，带头像咀嚼回弹、碎屑和「嚼!」字样；点击次数通过 `/api/feed` 写入 D1，全局累计。
 - **今日投喂统计**：投喂区下方的小统计表按物件显示今日数量与累计数量，当天数据按 UTC+8 跨日清零（`feed_daily` 表按天保留记录），点击后实时更新。
+- **`/artwork/` 作品画廊**：奶油纸本风格，按「自己画的 / 别人画的 / 兽装照片」分类展示 86 张留存作品；「别人画的」支持完全一致 / 略有不同筛选；点击任意作品进入单张查看器，可键盘、按钮或手机左右滑动翻页，并带底部缩略图条。中 / 英 / 日自动切换，无手动切换按钮。
 
 ## 目录
 
@@ -23,6 +24,9 @@ avatar.png                 像素头像与 favicon
 assets/                    Hero 图（WebP）、OG 封面、自托管字体
 functions/api/feed.js      Pages Function：GET / POST /api/feed
 schema.sql                 D1 表结构
+artwork/                   /artwork/ 作品画廊（index.html、gallery.css、gallery.js、gallery-data.js）
+artwork/assets/full/       86 张带元数据与盲水印的保护版原图
+artwork/assets/thumb/      画廊用 640px WebP 缩略图
 ```
 
 ## 部署

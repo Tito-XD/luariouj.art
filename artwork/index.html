@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>大路卡设定集 · luariouj.art</title>
+  <meta name="description" content="大路卡设定集 — 自己画的、别人画的与兽装照片，共 86 张留存作品。">
+  <meta name="theme-color" content="#F7EFD9">
+  <meta name="color-scheme" content="only light">
+  <link rel="canonical" href="https://luariouj.art/artwork/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="luariouj.art">
+  <meta property="og:title" content="大路卡设定集">
+  <meta property="og:description" content="大路卡设定集 — 自己画的、别人画的与兽装照片，共 86 张留存作品。">
+  <meta property="og:url" content="https://luariouj.art/artwork/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="大路卡设定集">
+  <meta name="twitter:description" content="大路卡设定集 — 自己画的、别人画的与兽装照片，共 86 张留存作品。">
+
+  <link rel="icon" type="image/png" href="/avatar.png">
+  <link rel="apple-touch-icon" href="/avatar.png">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery-data.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#galleryMain" data-i18n="skip">跳到作品列表</a>
+
+  <div class="page">
+    <header class="site-head">
+      <div class="brand">
+        <span class="pixel" aria-hidden="true"></span>
+        <div>
+          <div class="kicker">LUARIOUJART · GALLERY</div>
+          <h1 data-i18n="heading">大路卡设定集</h1>
+        </div>
+      </div>
+      <a class="back-link" href="/" data-i18n="back">← 回到 luariouj.art</a>
+    </header>
+
+    <main id="galleryMain">
+      <nav class="tabs" role="tablist" aria-label="作品分类">
+        <button class="tab" type="button" role="tab" id="tab-own" data-section="own" aria-controls="galleryPanel" aria-selected="true">
+          <span class="tab-label">自己画的</span><span class="tab-count">17</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-others" data-section="others" aria-controls="galleryPanel" aria-selected="false" tabindex="-1">
+          <span class="tab-label">别人画的</span><span class="tab-count">48</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-fursuit" data-section="fursuit" aria-controls="galleryPanel" aria-selected="false" tabindex="-1">
+          <span class="tab-label">兽装照片</span><span class="tab-count">21</span>
+        </button>
+      </nav>
+
+      <div class="subline">
+        <div class="filters" id="filters" role="group" hidden></div>
+        <p class="open-hint" data-i18n="openHint">点击任意图片进入单张浏览 →</p>
+      </div>
+
+      <section class="gallery-panel" id="galleryPanel" role="tabpanel" aria-labelledby="tab-own" tabindex="-1">
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <noscript>
+          <p class="noscript">这个画廊需要启用 JavaScript 才能浏览。</p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <span id="footCount">共 86 张留存作品</span>
+      <span data-i18n="footHint">点开后可一张张翻看</span>
+    </footer>
+  </div>
+
+  <div class="lightbox" id="viewer" aria-hidden="true">
+    <div class="viewer" id="viewerShell" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" tabindex="-1">
+      <div class="viewer-top">
+        <button class="icon-btn" id="viewerClose" type="button" aria-label="关闭">×</button>
+        <div class="viewer-count" aria-live="polite"><b id="viewerId"></b><span id="viewerPos"></span></div>
+        <span class="viewer-spacer" aria-hidden="true"></span>
+      </div>
+
+      <div class="viewer-stage" id="viewerStage">
+        <div class="viewer-loader" id="viewerLoader" role="status">
+          <span class="loader-dot" aria-hidden="true"></span><span id="loaderText">载入中…</span>
+        </div>
+        <img class="viewer-img" id="viewerImg" alt="" decoding="async">
+        <button class="stage-arrow left" id="viewerPrevArrow" type="button" aria-label="上一张">‹</button>
+        <button class="stage-arrow right" id="viewerNextArrow" type="button" aria-label="下一张">›</button>
+      </div>
+
+      <div class="viewer-bottom">
+        <div class="viewer-info">
+          <span class="viewer-pill" id="viewerPill"></span>
+          <div class="viewer-title-row"><b id="viewerTitle"></b><span id="viewerMeta"></span></div>
+        </div>
+        <div class="viewer-nav">
+          <button class="btn" id="viewerPrev" type="button">← 上一张</button>
+          <button class="btn primary" id="viewerNext" type="button">下一张 →</button>
+        </div>
+      </div>
+
+      <div class="viewer-strip" id="viewerStrip" aria-label="作品缩略图"></div>
+    </div>
+  </div>
+</body>
+</html>
