@@ -26,7 +26,7 @@
       eatWord: "嚼!",
       socialLabel: "社交链接",
       socialNavLabel: "社交链接",
-      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "微博", xiaohongshu: "小红书", bilibili: "Bilibili" },
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "微博", xiaohongshu: "小红书", bilibili: "Bilibili", artwork: "设定集" },
       linkAria: function (name) {
         return name + "（在新标签页打开）";
       },
@@ -61,7 +61,7 @@
       eatWord: "NOM!",
       socialLabel: "Social links",
       socialNavLabel: "Social links",
-      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "Xiaohongshu", bilibili: "Bilibili" },
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "Xiaohongshu", bilibili: "Bilibili", artwork: "Artwork" },
       linkAria: function (name) {
         return name + " (opens in a new tab)";
       },
@@ -96,7 +96,7 @@
       eatWord: "モグ!",
       socialLabel: "ソーシャルリンク",
       socialNavLabel: "ソーシャルリンク",
-      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "小紅書", bilibili: "Bilibili" },
+      linkNames: { x: "X", deviantart: "DeviantArt", pixiv: "Pixiv", bluesky: "Bluesky", weibo: "Weibo", xiaohongshu: "小紅書", bilibili: "Bilibili", artwork: "作品集" },
       linkAria: function (name) {
         return name + "（新しいタブで開く）";
       },

@@ -6,7 +6,56 @@
   src: url("/assets/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
 }
 
+@font-face {
+  font-family: "Glow Sans SC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-sc-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Glow Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-sc-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Glow Sans SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-sc-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Glow Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-jp-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Glow Sans JP";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-jp-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Glow Sans JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/glow-sans-jp-700.woff2") format("woff2");
+}
+
 :root {
+  --font-cjk: "Glow Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
   --paper: #F7EFD9;
   --paper-light: #FFFCF2;
   --ink: #1C1C1C;
@@ -16,6 +65,10 @@
   --orange: #C85818;
   --gold: #D89808;
   --cream: #F1E4AD;
+}
+
+html[lang="ja"] {
+  --font-cjk: "Glow Sans JP", "Glow Sans SC", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
 }
 
 *,
@@ -34,7 +87,7 @@ body {
   min-height: 100svh;
   margin: 0;
   color: var(--ink);
-  font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+  font-family: "Space Grotesk", var(--font-cjk);
   background:
     radial-gradient(800px 460px at 0% 0%, #FFF9E8 0%, rgba(255, 249, 232, 0) 70%),
     radial-gradient(720px 520px at 100% 100%, rgba(200, 88, 24, .14) 0%, rgba(200, 88, 24, 0) 72%),

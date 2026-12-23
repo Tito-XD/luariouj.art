@@ -37,7 +37,56 @@
       src: url("assets/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
     }
 
+    @font-face {
+      font-family: "Glow Sans SC";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-sc-400.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Glow Sans SC";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-sc-500.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Glow Sans SC";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-sc-700.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Glow Sans JP";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-jp-400.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Glow Sans JP";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-jp-500.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Glow Sans JP";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/glow-sans-jp-700.woff2") format("woff2");
+    }
+
     :root {
+      --font-cjk: "Glow Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
       /* Palette sampled from the pixel-art avatar and hero photo */
       --paper: #F7EFD9;
       --paper-light: #FFFCF2;
@@ -47,6 +96,10 @@
       --orange: #C85818;
       --gold: #D89808;
       --cream: #F1E4AD;
+    }
+
+    html[lang="ja"] {
+      --font-cjk: "Glow Sans JP", "Glow Sans SC", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
     }
 
     *,
@@ -65,7 +118,7 @@
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+      font-family: "Space Grotesk", var(--font-cjk);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -1136,6 +1189,13 @@
               </span>
               <span class="link-name">Bilibili</span>
             </a>
+
+            <a class="link-card" data-link="artwork" href="/artwork/" target="_blank" rel="noopener" aria-label="设定集（在新标签页打开）">
+              <span class="link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+              </span>
+              <span class="link-name">设定集</span>
+            </a>
             </div>
           </div>
         </nav>
@@ -1156,7 +1216,7 @@
       >
     </figure>
   </div>
-  <script src="/i18n.js?v=3" defer></script>
+  <script src="/i18n.js?v=4" defer></script>
   <script src="/feed.js?v=9" defer></script>
 </body>
 </html>
